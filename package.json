@@ -1,0 +1,15 @@
+{
+  "name": "token-diyeti",
+  "version": "1.0.0",
+  "description": "Yapay zekâya giden metni küçülten, sağlayıcıdan bağımsız, bağımlılıksız kitaplık ve yerel vekil.",
+  "main": "src/engine.js",
+  "bin": { "token-diyeti": "bin/vekil.js" },
+  "files": ["src/engine.js", "bin", "LICENSE", "README.md"],
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "engines": { "node": ">=18.3" },
+  "repository": "github:sayhakilic61/token-diyeti",
+  "homepage": "https://sayhakilic61.github.io/token-diyeti/",
+  "author": "Sayha Kılıç",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true
+}
