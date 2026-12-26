@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Yapay zekâya giden metni küçültür: aynı bilgi, daha az token. Her sağlayıcıyla çalışır.">
+<title>Token Diyeti</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>Token Diyeti</h1>
+  <p>Yapay zekâya aynı bilgiyi daha az token ile gönder. Hangi yapay zekâ olduğu fark etmez.</p>
+</header>
+<main>
+  <div class="tabs" role="group" aria-label="Örnek seç" id="tabs"></div>
+  <section class="dial" aria-live="polite">
+    <p class="big"><b id="pct"></b><span id="cap"></span></p>
+    <canvas id="grid" role="img" aria-label="Kalan ve atılan token oranı"></canvas>
+    <p id="nums"></p>
+  </section>
+  <section class="opts">
+    <div class="sw" role="group" aria-label="Kip"><button id="m-guvenli" type="button">Güvenli: hiçbir bilgi silinmez</button><button id="m-siki" type="button">Sıkı: ilgisiz satırlar kesilir</button></div>
+    <label for="q">Modele sorulan soru</label><input id="q" type="text" maxlength="300" autocomplete="off">
+  </section>
+  <section class="panes">
+    <div><h2><label for="in">Gönderilecek metin</label></h2><textarea id="in" rows="16" spellcheck="false" maxlength="600000"></textarea></div>
+    <div><div class="row"><h2 id="ol">Diyetten sonra</h2><button id="copy" type="button">Kopyala</button></div><pre id="out" tabindex="0" aria-labelledby="ol"></pre></div>
+  </section>
+  <section class="use">
+    <h2>Kendi uygulamana ekle</h2>
+    <p>JavaScript'te tek satır:</p>
+    <pre>new OpenAI({ fetch: diyetliFetch() })
+new Anthropic({ fetch: diyetliFetch() })</pre>
+    <p>Python, Java, C# ya da başka bir dilde: yerel vekili başlat, uygulamanın adresini ona çevir.</p>
+    <pre>npx github:sayhakilic61/token-diyeti --hedef https://api.openai.com</pre>
+    <p><a href="https://github.com/sayhakilic61/token-diyeti">Kurulum, ölçümler ve sınırlar GitHub'da</a></p>
+  </section>
+  <p class="soft">Yazdıkların bu sayfadan çıkmaz, hiçbir yere gönderilmez. Token sayıları yaklaşıktır; gerçek sayı kullandığın modele göre değişir.</p>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
